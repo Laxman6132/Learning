@@ -15,6 +15,6 @@ public class Main {
         String s = "ja va 123 *&";
         char[] arr = s.toCharArray();
         char n = 's';
-        System.out.println("Hello world");
+
     }
 }
