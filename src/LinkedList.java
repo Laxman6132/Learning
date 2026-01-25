@@ -1,4 +1,9 @@
-public class LinkedList {
+// Use the Linked List data structure when have the major
+// need of adding and removing in the front of the linked list.
+
+
+
+public class LinkedList {               //TIME COMPLEXITY = ts
     private Node head;
     private Node tail;
     private int length;
@@ -25,14 +30,14 @@ public class LinkedList {
     public int getLength(){
         return length;
     }
-    public void printlist(){
+    public void printlist(){                    // ts = O(n)
         Node temp = head;
         while(temp!=null){
             System.out.println(temp.value);
             temp=temp.next;
         }
     }
-    public void append(int value){
+    public void append(int value){              // ts = O(n)
         Node newNode = new Node(value);
         if(length==0){
             head=newNode;
@@ -44,7 +49,7 @@ public class LinkedList {
             length++;
         }
     }
-    public Node removeLast() {
+    public Node removeLast() {                  // ts = O(n)
         Node prev = head;
         Node temp=head.next;
         if(length==0){
@@ -63,7 +68,7 @@ public class LinkedList {
         }
         return temp;
     }
-    public void prepend(int value){
+    public void prepend(int value){                         // ts = O(1)
         Node newNode = new Node(value);
         if(length==0){
             head=newNode;
@@ -75,7 +80,7 @@ public class LinkedList {
             length++;
         }
     }
-    public Node removeFirst(){
+    public Node removeFirst(){                              // ts = O(1)
         Node temp=head;
         if(length==0)return null;
         else if (length==1) {
@@ -89,7 +94,7 @@ public class LinkedList {
         }
         return temp;
     }
-    public Node get(int index){
+    public Node get(int index){                             // ts = O(n)
         Node temp=head;
         if(index<0||index>=length){
             return null;
@@ -100,7 +105,7 @@ public class LinkedList {
         }
         return temp;
     }
-    public boolean set(int index,int value){
+    public boolean set(int index,int value){                // ts = O(n)
         Node temp = get(index);
         if(temp!=null){
             temp.value=value;
@@ -108,7 +113,7 @@ public class LinkedList {
         }
         return false;
     }
-    public boolean insert(int index,int value){
+    public boolean insert(int index,int value){             // ts = O(n)
         if(index<0 || index>length){
             return false;
         } else if (index==0) {
@@ -125,7 +130,7 @@ public class LinkedList {
         }
         return true;
     }
-    public Node remove(int index){
+    public Node remove(int index){                          // ts = O(n)
 
         if(index<0 || index>=length){
             return null;
@@ -141,7 +146,7 @@ public class LinkedList {
             return temp;
         }
     }
-    public void reverse(){
+    public void reverse(){                                  // ts = O(n)
         Node before=head;
         Node temp=head;
         Node after=head.next;
